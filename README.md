@@ -2,10 +2,10 @@
 
 This repository is the Homebrew tap for Accloud products on macOS. It currently provides the following packages:
 
-| Product | Package | Type | Version | Supported architectures |
-| --- | --- | --- | --- | --- |
-| UniMail Client | `unimail-client` | Formula | `0.3.0` | Apple Silicon (`arm64`), Intel (`amd64`) |
-| AcrdpClient | `acrdp-client` | Cask | `2.2.4` | Apple Silicon (`arm64`), Intel (`x64`) |
+| Product | Package | Type | Supported architectures |
+| --- | --- | --- | --- |
+| UniMail Client | `unimail-client` | Formula | Apple Silicon (`arm64`), Intel (`amd64`) |
+| AcrdpClient | `acrdp-client` | Cask | Apple Silicon (`arm64`), Intel (`x64`) |
 
 New Accloud products can be added to this tap as they become available. Command-line tools are typically packaged as Formulae in `Formula/`, while desktop apps are packaged as Casks in `Casks/`.
 
@@ -46,17 +46,17 @@ brew untap accloud-proj/accloud-tool
 
 ### UniMail Client
 
-The [Formula](Formula/unimail-client.rb) downloads the `v0.3.0` release from [the upstream repository](https://github.com/unimails/unimail-client) and selects the archive for the local CPU architecture. Release checksums are provided alongside the archives:
+The [Formula](Formula/unimail-client.rb) downloads the release from [the upstream repository](https://github.com/unimails/unimail-client) and selects the archive for the local CPU architecture. Release checksums are provided alongside the archives:
 
 - `unimail-client_darwin_arm64.tar.gz.sha256`
 - `unimail-client_darwin_amd64.tar.gz.sha256`
 
 ### AcrdpClient
 
-The [Cask](Casks/acrdp-client.rb) installs the `2.2.4` desktop app and selects the disk image for the local CPU architecture:
+The [Cask](Casks/acrdp-client.rb) installs the desktop app and selects the disk image for the local CPU architecture:
 
-- Apple Silicon: `acrdp-client_2.2.4_macos-arm64.dmg`
-- Intel: `acrdp-client_2.2.4_macos-x64.dmg`
+- Apple Silicon (`arm64`)
+- Intel (`x64`)
 
 Each download is verified using its SHA-256 checksum.
 
@@ -73,7 +73,7 @@ brew audit --cask ./Casks/acrdp-client.rb
 
 ## Updating packages
 
-When a product releases a new version, update its package definition in `Formula/` or `Casks/`, including the version, download URLs, and verified checksums. Then run the applicable local validation commands above and update the product catalog in this README.
+When a product releases a new version, update its package definition in `Formula/` or `Casks/`, including the version, download URLs, and verified checksums. Then run the applicable local validation commands above.
 
 ## License
 
