@@ -14,7 +14,7 @@ New Accloud products can be added to this tap as they become available. Command-
 Add the tap once, then install either or both products:
 
 ```sh
-brew tap allcloud-proj/accloud-tool
+brew tap accloud-proj/accloud-tool
 brew install unimail-client
 brew install --cask acrdp-client
 ```
@@ -39,7 +39,7 @@ brew uninstall --cask acrdp-client
 To remove the tap after uninstalling its packages:
 
 ```sh
-brew untap allcloud-proj/accloud-tool
+brew untap accloud-proj/accloud-tool
 ```
 
 ## Package details

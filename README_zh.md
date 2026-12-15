@@ -14,7 +14,7 @@
 首次使用时添加 tap，之后可安装其中一个或多个产品：
 
 ```sh
-brew tap allcloud-proj/accloud-tool
+brew tap accloud-proj/accloud-tool
 brew install unimail-client
 brew install --cask acrdp-client
 ```
@@ -39,7 +39,7 @@ brew uninstall --cask acrdp-client
 卸载所需软件后，如需移除整个 tap：
 
 ```sh
-brew untap allcloud-proj/accloud-tool
+brew untap accloud-proj/accloud-tool
 ```
 
 ## 产品说明
