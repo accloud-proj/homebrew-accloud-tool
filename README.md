@@ -11,10 +11,10 @@ This repository provides a Homebrew tap for installing `unimail-client` on macOS
 
 ## Installation
 
-This repository is hosted as `unimails/homebrew-accloud-tool`, so the Homebrew tap name is `unimails/accloud-tool`. Add the tap and install the client with:
+This repository is hosted as `allcloud-proj/homebrew-accloud-tool`, so the Homebrew tap name is `allcloud-proj/accloud-tool`. Add the tap and install the client with:
 
 ```sh
-brew tap unimails/accloud-tool
+brew tap allcloud-proj/accloud-tool
 brew install unimail-client
 ```
 
@@ -31,7 +31,7 @@ brew upgrade unimail-client
 
 ```sh
 brew uninstall unimail-client
-brew untap unimails/accloud-tool
+brew untap allcloud-proj/accloud-tool
 ```
 
 ## Formula

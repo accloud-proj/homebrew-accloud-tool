@@ -11,10 +11,10 @@
 
 ## 安装
 
-这个仓库地址是 `unimails/homebrew-accloud-tool`，所以对应的 Homebrew tap 名称是 `unimails/accloud-tool`。可以使用下面的命令添加 tap 并安装：
+这个仓库地址是 `allcloud-proj/homebrew-accloud-tool`，所以对应的 Homebrew tap 名称是 `allcloud-proj/accloud-tool`。可以使用下面的命令添加 tap 并安装：
 
 ```sh
-brew tap unimails/accloud-tool
+brew tap allcloud-proj/accloud-tool
 brew install unimail-client
 ```
 
@@ -31,7 +31,7 @@ brew upgrade unimail-client
 
 ```sh
 brew uninstall unimail-client
-brew untap unimails/accloud-tool
+brew untap allcloud-proj/accloud-tool
 ```
 
 ## Formula 说明
