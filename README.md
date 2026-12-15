@@ -1,21 +1,22 @@
-# Homebrew Tap for UniMail Client
+# Accloud Homebrew Tap
 
-This repository provides a Homebrew tap for installing `unimail-client` on macOS.
+This repository is the Homebrew tap for Accloud products on macOS. It currently provides the following packages:
 
-## Package
+| Product | Package | Type | Version | Supported architectures |
+| --- | --- | --- | --- | --- |
+| UniMail Client | `unimail-client` | Formula | `0.3.0` | Apple Silicon (`arm64`), Intel (`amd64`) |
+| AcrdpClient | `acrdp-client` | Cask | `2.2.4` | Apple Silicon (`arm64`), Intel (`x64`) |
 
-- Name: `unimail-client`
-- Current version: `0.3.0`
-- Upstream repository: <https://github.com/unimails/unimail-client>
-- Supported macOS architectures: Apple Silicon (`arm64`) and Intel (`amd64`)
+New Accloud products can be added to this tap as they become available. Command-line tools are typically packaged as Formulae in `Formula/`, while desktop apps are packaged as Casks in `Casks/`.
 
 ## Installation
 
-This repository is hosted as `allcloud-proj/homebrew-accloud-tool`, so the Homebrew tap name is `allcloud-proj/accloud-tool`. Add the tap and install the client with:
+Add the tap once, then install either or both products:
 
 ```sh
 brew tap allcloud-proj/accloud-tool
 brew install unimail-client
+brew install --cask acrdp-client
 ```
 
 Homebrew maps a repository named `homebrew-example` under the `my-org` account to the tap name `my-org/example`; the `homebrew-` prefix is omitted in the tap command.
@@ -25,42 +26,54 @@ Homebrew maps a repository named `homebrew-example` under the `my-org` account t
 ```sh
 brew update
 brew upgrade unimail-client
+brew upgrade --cask acrdp-client
 ```
 
 ## Uninstall
 
 ```sh
 brew uninstall unimail-client
+brew uninstall --cask acrdp-client
+```
+
+To remove the tap after uninstalling its packages:
+
+```sh
 brew untap allcloud-proj/accloud-tool
 ```
 
-## Formula
+## Package details
 
-The formula is defined in [Formula/unimail-client.rb](Formula/unimail-client.rb). It downloads the official `v0.3.0` release archive from GitHub and selects the matching macOS archive for the local CPU architecture.
+### UniMail Client
 
-Release checksums are read from the upstream `.sha256` files:
+The [Formula](Formula/unimail-client.rb) downloads the `v0.3.0` release from [the upstream repository](https://github.com/unimails/unimail-client) and selects the archive for the local CPU architecture. Release checksums are provided alongside the archives:
 
 - `unimail-client_darwin_arm64.tar.gz.sha256`
 - `unimail-client_darwin_amd64.tar.gz.sha256`
 
-## Local Testing
+### AcrdpClient
 
-From this repository, you can validate and test the formula locally:
+The [Cask](Casks/acrdp-client.rb) installs the `2.2.4` desktop app and selects the disk image for the local CPU architecture:
+
+- Apple Silicon: `acrdp-client_2.2.4_macos-arm64.dmg`
+- Intel: `acrdp-client_2.2.4_macos-x64.dmg`
+
+Each download is verified using its SHA-256 checksum.
+
+## Local testing
+
+Validate the UniMail formula and AcrdpClient cask from this repository:
 
 ```sh
 ruby -c Formula/unimail-client.rb
 brew install --formula ./Formula/unimail-client.rb
 brew test unimail-client
+brew audit --cask ./Casks/acrdp-client.rb
 ```
 
-## Updating the Version
+## Updating packages
 
-When a new upstream release is available:
-
-1. Update `version` in [Formula/unimail-client.rb](Formula/unimail-client.rb).
-2. Update both download URLs to the new release tag.
-3. Replace the `sha256` values with the checksums from the new `.sha256` files.
-4. Run the local testing commands above.
+When a product releases a new version, update its package definition in `Formula/` or `Casks/`, including the version, download URLs, and verified checksums. Then run the applicable local validation commands above and update the product catalog in this README.
 
 ## License
 
